@@ -188,6 +188,43 @@ button.pc:hover, button.pc:focus-visible { transform: translateY(-6px); outline:
 .feedback.bad { color: #FF9A9A; }
 .tryit .nav { display: flex; justify-content: space-between; align-items: center; margin-top: 12px; }
 
+/* Pro moves: mini table */
+.puzzle { max-width: 560px; }
+.picker { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+.picker .btn[aria-pressed="true"] { background: var(--gold); color: var(--maroon-deep); }
+.board {
+  background: radial-gradient(circle at 50% 30%, #6d2638, var(--maroon-deep));
+  border: 3px solid var(--gold); border-radius: var(--radius); padding: 16px;
+}
+.board .log { background: rgba(0,0,0,.3); border-radius: 10px; padding: 6px 12px; font-size: .95rem; margin-bottom: 14px; min-height: 2.2em; }
+.board .mid { display: flex; justify-content: center; gap: 36px; margin-bottom: 16px; }
+.board .zone { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.board .zl { font-size: .85rem; opacity: .8; }
+.board .zs { font-size: .85rem; font-weight: 700; color: var(--gold); min-height: 1.3em; text-align: center; }
+.board .row-lbl { font-size: .9rem; opacity: .85; margin: 6px 0 6px; }
+.board .slots { display: flex; gap: 14px; margin-bottom: 8px; }
+.stack { position: relative; width: 62px; cursor: pointer; border-radius: 10px; }
+.stack .pc { position: absolute; left: 0; }
+.pilebox { position: relative; height: 88px; }
+.pilebox .pc { position: absolute; top: 0; }
+.pc.back { background: repeating-linear-gradient(45deg, #8a5a1c 0 6px, #c99a3c 6px 12px); color: #fff; font-size: 1rem; text-shadow: 0 1px 2px #000; cursor: pointer; }
+.pc.hole { background: transparent; border: 2px dashed rgba(255,248,232,.5); box-shadow: none; color: rgba(255,248,232,.7); font-size: .8rem; font-weight: 600; cursor: pointer; }
+.board .hand { min-height: 98px; padding-top: 8px; }
+.board .hand .pc { cursor: pointer; transition: transform .15s; }
+.pc.sel, .stack.sel { transform: translateY(-10px); outline: 3px solid #fff; outline-offset: 2px; }
+.glow { animation: glow 1.1s ease-in-out infinite; }
+@keyframes glow { 0%,100% { box-shadow: 0 0 0 3px var(--gold), 0 0 14px 4px rgba(224,169,62,.7); } 50% { box-shadow: 0 0 0 3px var(--gold), 0 0 2px 0 rgba(224,169,62,.2); } }
+.pc.new { animation: flipin .6s ease-out; }
+@keyframes flipin { 0% { transform: rotateY(90deg) translateY(-20px); } 100% { transform: none; } }
+.pilebox.burn .pc { animation: burn .9s forwards; }
+@keyframes burn { 0% { filter: none; } 40% { filter: sepia(1) saturate(6) hue-rotate(-20deg) brightness(1.3); transform: scale(1.08); } 100% { opacity: 0; transform: translateY(-30px) scale(.6); } }
+.coach { background: rgba(0,0,0,.25); border-left: 4px solid var(--gold); border-radius: 10px; padding: 10px 14px; margin-top: 12px; font-weight: 600; min-height: 3em; }
+.coach.good { border-color: #7CE3A2; }
+.coach.bad { border-color: #FF9A9A; }
+.coach.win { border-color: #7CE3A2; color: #7CE3A2; font-size: 1.15rem; }
+.puzzle .nav { display: flex; gap: 10px; margin-top: 12px; }
+@media (max-width: 420px) { .board { padding: 12px; } .board .mid { gap: 22px; } .board .slots { gap: 10px; } }
+
 /* Tips */
 .tips { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
 .tip { background: rgba(0,0,0,.25); border-left: 4px solid var(--gold); border-radius: 10px; padding: 14px 16px; }
@@ -221,6 +258,7 @@ footer a { color: var(--yellow); }
       <a href="#features">Features</a>
       <a href="#how">How to play</a>
       <a href="#faq">FAQ</a>
+      <a href="/support/">Help</a>
     </nav>
     <span class="pill">Coming soon</span>
   </div>
@@ -326,6 +364,7 @@ footer a { color: var(--yellow); }
       <button class="tab" role="tab" aria-selected="false" aria-controls="p-bomb" id="t-bomb">2. The bomb</button>
       <button class="tab" role="tab" aria-selected="false" aria-controls="p-faceup" id="t-faceup">3. Your table cards</button>
       <button class="tab" role="tab" aria-selected="false" aria-controls="p-power" id="t-power">Power cards</button>
+      <button class="tab" role="tab" aria-selected="false" aria-controls="p-pro" id="t-pro">Pro moves ⭐</button>
       <button class="tab" role="tab" aria-selected="false" aria-controls="p-tips" id="t-tips">Tips</button>
     </div>
 
@@ -408,6 +447,16 @@ footer a { color: var(--yellow); }
       <img class="shot" src="images/5-poohead.png" width="1080" height="1920" loading="lazy" alt="Results: don't be the Poohead">
     </div>
 
+    <!-- Pro moves -->
+    <div class="panel" role="tabpanel" id="p-pro" aria-labelledby="t-pro" hidden>
+      <div style="grid-column: 1 / -1">
+        <h3>Pro moves</h3>
+        <p>Three tricks that win games. Play them yourself on the table below (the glowing cards show you
+          where to tap), or tap <b>Show me</b> to watch.</p>
+        <div class="puzzle"></div>
+      </div>
+    </div>
+
     <!-- Tips -->
     <div class="panel" role="tabpanel" id="p-tips" aria-labelledby="t-tips" hidden>
       <div style="grid-column: 1 / -1">
@@ -450,7 +499,7 @@ footer a { color: var(--yellow); }
       <details><summary>Who is it for?</summary>
         <p>Players aged 13 and over. There's no free-text chat, only fixed reactions, and you can report or block anyone.</p></details>
       <details><summary>How do I get help?</summary>
-        <p>Email us at <a href="mailto:help@pooheadgame.com">help@pooheadgame.com</a>.</p></details>
+        <p>See our <a href="/support/">Help page</a>, or email us at <a href="mailto:help@pooheadgame.com">help@pooheadgame.com</a>.</p></details>
     </div>
   </div>
 </section>
@@ -472,7 +521,7 @@ footer a { color: var(--yellow); }
 <footer>
   <div class="wrap">
     <span>© 2026 Poohead Game · pooheadgame.com</span>
-    <span><a href="mailto:help@pooheadgame.com">help@pooheadgame.com</a> · <a href="https://pooheadgame-2e0a3.web.app/privacy.html">Privacy policy</a></span>
+    <span><a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · <a href="/support/">Help</a> · <a href="mailto:help@pooheadgame.com">help@pooheadgame.com</a></span>
   </div>
 </footer>
 
@@ -659,6 +708,309 @@ function runQuiz(box) {
   show();
 }
 document.querySelectorAll('.tryit').forEach(runQuiz);
+
+// ---- Pro moves: guided puzzles on a mini table ----
+// Tap keys: 'h0'..'h2' hand cards, 's0'..'s2' face-up slots, 'deck', 'pile'.
+const isHand = k => k[0] === 'h', isSlot = k => k[0] === 's', num = k => +k.slice(1);
+const handKey = (S, r) => 'h' + S.hand.findIndex(c => rank(c) === r);
+const handKeysOf = (S, r) => S.hand.map((c, i) => rank(c) === r ? 'h' + i : null).filter(Boolean);
+const slotTop = (S, i) => S.slots[i].length ? rank(S.slots[i][S.slots[i].length - 1]) : null;
+const holeKey = S => 's' + S.slots.findIndex(s => !s.length);
+const selRank = (S, sel) => sel && sel.from === 'hand' ? rank(S.hand[sel.idx[0]]) : null;
+const selCount = sel => sel && sel.from === 'hand' ? sel.idx.length : 0;
+
+const PUZZLES = [
+  {
+    name: '💣 Hail Mary',
+    setup: {pile: ['8♦', '3♥'], hand: ['5♣', 'J♦', 'A♠'], slots: [['9♠'], ['Q♥'], ['9♥']],
+      deck: ['3♣', '7♦', 'K♣', '2♠', '6♥', 'Q♣', '4♦', '8♠'],
+      log: "Ada played a 3. Bomb! You've no 3, and with 3 cards in hand you can't draw yet."},
+    steps: [
+      {say: 'Your two face-up 9s can save you. Tap one 9, then tap the other 9 to stack them.',
+        allow: (k, S) => isSlot(k) && slotTop(S, num(k)) === '9' ? true : 'Tap one of your face-up 9s, then the other one.',
+        pulse: (S, sel) => ['s0', 's2'].filter(k => !(sel && sel.from === 'slot' && 's' + sel.i === k)),
+        done: S => S.slots.some(s => !s.length),
+        ok: 'Stacked! That leaves a hole in your face-up row.',
+        demo: ['s0', 's2']},
+      {say: 'Fill the hole from your hand: tap a hand card, then tap the hole.',
+        allow: (k, S, sel) => {
+          if (isHand(k)) return true;
+          if (isSlot(k) && !S.slots[num(k)].length) return sel && sel.from === 'hand' ? true : 'Tap a hand card first, then the hole.';
+          return 'Tap a hand card, then the empty hole.';
+        },
+        pulse: (S, sel) => sel && sel.from === 'hand' ? [holeKey(S)] : S.hand.map((c, i) => 'h' + i),
+        done: S => S.hand.length === 2 && S.slots.every(s => s.length),
+        ok: "Now you're holding only 2 cards, so you're allowed to draw blind.",
+        demo: ['h0', S => holeKey(S)]},
+      {say: 'Tap the deck. This is your Hail Mary! 🙏',
+        allow: k => k === 'deck' ? true : 'Tap the deck to draw.',
+        pulse: () => ['deck'],
+        done: S => S.hand.length === 3,
+        ok: "It's a 3! 🎉",
+        demo: ['deck']},
+      {say: 'Pass the bomb on: tap your 3, then tap the pile.',
+        allow: (k, S, sel) => (isHand(k) && rank(S.hand[num(k)]) === '3') || (k === 'pile' && selRank(S, sel) === '3')
+          ? true : 'Tap your new 3, then the pile.',
+        pulse: (S, sel) => selRank(S, sel) === '3' ? ['pile'] : [handKey(S, '3')],
+        done: S => S.pile.length === 3,
+        ok: '💥 The bomb passes to Bo. Well done: Hail Mary!',
+        demo: [S => handKey(S, '3'), 'pile']}
+    ]
+  },
+  {
+    name: '🔥 Four of a kind',
+    setup: {pile: ['J♣', '6♠', '6♥'], hand: ['6♦', '6♣', '4♠'], slots: [['K♠'], ['10♥'], ['8♣']], deck: [],
+      log: 'Cy played two 6s. The deck has run out.'},
+    steps: [
+      {say: 'Cy has played two 6s, and you hold the other two! Tap both of your 6s, then tap the pile.',
+        allow: (k, S, sel) => {
+          if (isHand(k)) return rank(S.hand[num(k)]) === '6' ? true : 'Not the 4 yet. Tap your two 6s.';
+          if (k === 'pile') return selRank(S, sel) === '6' && selCount(sel) === 2 ? true : 'Tap both 6s first, then the pile.';
+          return 'Tap your two 6s, then the pile.';
+        },
+        pulse: (S, sel) => selCount(sel) === 2 ? ['pile'] : handKeysOf(S, '6').filter(k => !(sel && sel.idx.includes(num(k)))),
+        done: S => S.burns > 0,
+        ok: 'Four 6s on the pile burn it, and you go again! 🔥',
+        demo: [S => handKey(S, '6'), S => 'h' + S.hand.findIndex((c, i) => rank(c) === '6' && !(SEL && SEL.idx.includes(i))), 'pile']},
+      {say: 'The pile is empty, so get rid of your low card: tap the 4, then the pile.',
+        allow: (k, S, sel) => (isHand(k) && rank(S.hand[num(k)]) === '4') || (k === 'pile' && selRank(S, sel) === '4')
+          ? true : 'Tap your 4, then the pile.',
+        pulse: (S, sel) => selRank(S, sel) === '4' ? ['pile'] : [handKey(S, '4')],
+        done: S => S.pile.length === 1,
+        ok: "Lovely! The pile burned and your 4 is gone. Your hand's empty, so next you'll play your face-up cards.",
+        demo: [S => handKey(S, '4'), 'pile']}
+    ]
+  },
+  {
+    name: '👑 Two Kings',
+    setup: {pile: ['5♦', '9♠'], hand: ['K♠', 'K♥', '4♣'], slots: [['A♣'], ['10♦'], ['Q♠']], deck: [],
+      log: 'Bo played a 9. The deck has run out. Three players: you, Ada and Bo.'},
+    steps: [
+      {say: 'A 4 can\'t go on a 9, but you have two Kings. Tap both Kings, then tap the pile.',
+        allow: (k, S, sel) => {
+          if (isHand(k)) return rank(S.hand[num(k)]) === 'K' ? true : "The 4 can't go on a 9. Tap your Kings.";
+          if (k === 'pile') return selRank(S, sel) === 'K' && selCount(sel) === 2 ? true
+            : 'Use both Kings: one reverses play, and the second brings it back to you.';
+          return 'Tap your two Kings, then the pile.';
+        },
+        pulse: (S, sel) => selCount(sel) === 2 ? ['pile'] : handKeysOf(S, 'K').filter(k => !(sel && sel.idx.includes(num(k)))),
+        done: S => S.kings === 2,
+        ok: 'One King reverses play, and the second brings it back to you. Kings reset the pile too, so anything goes!',
+        demo: [S => handKey(S, 'K'), S => 'h' + S.hand.findIndex((c, i) => rank(c) === 'K' && !(SEL && SEL.idx.includes(i))), 'pile']},
+      {say: 'Your go again. Get rid of that 4: tap it, then the pile.',
+        allow: (k, S, sel) => (isHand(k) && rank(S.hand[num(k)]) === '4') || (k === 'pile' && selRank(S, sel) === '4')
+          ? true : 'Tap your 4, then the pile.',
+        pulse: (S, sel) => selRank(S, sel) === '4' ? ['pile'] : [handKey(S, '4')],
+        done: S => rank(S.pile[S.pile.length - 1]) === '4',
+        ok: 'The 4 is gone! Two Kings, then a low card: a classic.',
+        demo: [S => handKey(S, '4'), 'pile']}
+    ]
+  }
+];
+
+let SEL = null; // current selection in the puzzle, shared with demo targets
+
+function runPuzzles(box) {
+  let P, S, si, finished, animating, demoToken = 0, newCard = null;
+
+  box.innerHTML = `<div class="picker"></div><div class="board"></div>
+    <div class="coach" aria-live="polite"></div>
+    <div class="nav"><button class="btn solid show">▶ Show me</button><button class="btn again">↺ Start again</button></div>`;
+  const picker = box.querySelector('.picker'), board = box.querySelector('.board'), coach = box.querySelector('.coach');
+  PUZZLES.forEach((p, i) => {
+    const b = document.createElement('button');
+    b.className = 'btn'; b.textContent = p.name;
+    b.onclick = () => load(i);
+    picker.appendChild(b);
+  });
+  box.querySelector('.show').onclick = demo;
+  box.querySelector('.again').onclick = () => load(PUZZLES.indexOf(P));
+  board.onclick = e => {
+    const t = e.target.closest('[data-k]');
+    if (t && !demoToken) tap(t.dataset.k);
+  };
+
+  function say(text, kind) { coach.className = 'coach' + (kind ? ' ' + kind : ''); coach.textContent = text; }
+
+  function load(i) {
+    demoToken = 0;
+    P = PUZZLES[i];
+    S = JSON.parse(JSON.stringify(P.setup));
+    S.burns = 0; S.kings = 0;
+    SEL = null; si = 0; finished = false; animating = false; newCard = null;
+    [...picker.children].forEach((b, j) => b.setAttribute('aria-pressed', j === i));
+    say(P.steps[0].say);
+    render();
+  }
+
+  function render(demoKey) {
+    const glow = finished ? [] : demoKey ? [demoKey] : P.steps[si].pulse(S, SEL);
+    const g = k => glow.includes(k) ? ' glow' : '';
+    board.innerHTML = '';
+    const log = document.createElement('div'); log.className = 'log'; log.textContent = S.log;
+    board.appendChild(log);
+
+    // Deck and pile
+    const mid = document.createElement('div'); mid.className = 'mid';
+    const dz = document.createElement('div'); dz.className = 'zone';
+    dz.innerHTML = '<span class="zl">Deck</span>';
+    const d = document.createElement('div');
+    if (S.deck.length) { d.className = 'pc back' + g('deck'); d.textContent = S.deck.length; }
+    else { d.className = 'pc hole'; d.textContent = 'empty'; }
+    d.dataset.k = 'deck';
+    dz.appendChild(d); mid.appendChild(dz);
+
+    const pz = document.createElement('div'); pz.className = 'zone';
+    pz.innerHTML = '<span class="zl">Pile</span>';
+    const shown = S.pile.slice(-4);
+    const pb = document.createElement('div');
+    pb.className = 'pilebox' + (S.burning ? ' burn' : '');
+    pb.style.width = (62 + 16 * Math.max(0, shown.length - 1)) + 'px';
+    pb.dataset.k = 'pile';
+    if (!shown.length) { const e = document.createElement('div'); e.className = 'pc hole' + g('pile'); e.textContent = 'empty'; pb.appendChild(e); }
+    shown.forEach((c, j) => {
+      const el = cardEl(c);
+      el.style.left = (16 * j) + 'px';
+      if (j === shown.length - 1) el.className += g('pile');
+      pb.appendChild(el);
+    });
+    pz.appendChild(pb);
+    const top = S.pile.length ? rank(S.pile[S.pile.length - 1]) : null;
+    const st = document.createElement('span'); st.className = 'zs';
+    st.textContent = S.burning ? 'Burned! 🔥' : top === '3' ? 'Bomb! 3 or Joker only' : S.pile.length + ' in pile';
+    pz.appendChild(st);
+    mid.appendChild(pz);
+    board.appendChild(mid);
+
+    // Face-up slots
+    const sl = document.createElement('div'); sl.className = 'row-lbl'; sl.textContent = 'Your face-up cards';
+    board.appendChild(sl);
+    const slots = document.createElement('div'); slots.className = 'slots';
+    S.slots.forEach((s, i) => {
+      const k = 's' + i;
+      const wrap = document.createElement('div');
+      wrap.className = 'stack' + (SEL && SEL.from === 'slot' && SEL.i === i ? ' sel' : '');
+      wrap.dataset.k = k;
+      wrap.style.height = (88 + 18 * Math.max(0, s.length - 1)) + 'px';
+      if (!s.length) { const h = document.createElement('div'); h.className = 'pc hole' + g(k); h.textContent = 'hole'; wrap.appendChild(h); }
+      s.forEach((c, j) => {
+        const el = cardEl(c);
+        el.style.top = (18 * j) + 'px';
+        if (j === s.length - 1) el.className += g(k);
+        wrap.appendChild(el);
+      });
+      slots.appendChild(wrap);
+    });
+    board.appendChild(slots);
+
+    // Hand
+    const hl = document.createElement('div'); hl.className = 'row-lbl'; hl.textContent = 'Your hand';
+    board.appendChild(hl);
+    const hand = document.createElement('div'); hand.className = 'cards hand';
+    S.hand.forEach((c, i) => {
+      const el = cardEl(c);
+      const k = 'h' + i;
+      el.dataset.k = k;
+      if (SEL && SEL.from === 'hand' && SEL.idx.includes(i)) el.classList.add('sel');
+      if (c === newCard) el.classList.add('new');
+      el.className += g(k);
+      hand.appendChild(el);
+    });
+    if (!S.hand.length) hand.innerHTML = '<span class="zl">Empty</span>';
+    board.appendChild(hand);
+    newCard = null;
+  }
+
+  function apply(k) {
+    if (isHand(k)) {
+      const i = num(k);
+      if (SEL && SEL.from === 'hand') {
+        if (SEL.idx.includes(i)) { SEL.idx = SEL.idx.filter(x => x !== i); if (!SEL.idx.length) SEL = null; }
+        else if (rank(S.hand[i]) === selRank(S, SEL)) SEL.idx.push(i);
+        else SEL = {from: 'hand', idx: [i]};
+      } else SEL = {from: 'hand', idx: [i]};
+    } else if (isSlot(k)) {
+      const i = num(k), s = S.slots[i];
+      if (SEL && SEL.from === 'slot') {
+        const j = SEL.i;
+        if (j === i) SEL = null;
+        else if (s.length && slotTop(S, i) === slotTop(S, j)) {
+          s.push(...S.slots[j]); S.slots[j] = []; SEL = null;
+          S.log = `You stacked your ${nm(slotTop(S, i))}s, leaving a hole.`;
+        } else SEL = s.length ? {from: 'slot', i} : null;
+      } else if (SEL && SEL.from === 'hand') {
+        if (!s.length || slotTop(S, i) === selRank(S, SEL)) {
+          const cards = SEL.idx.sort((a, b) => b - a).map(x => S.hand.splice(x, 1)[0]);
+          s.push(...cards); SEL = null;
+          S.log = `You put ${an(rank(cards[0]))} in the hole. ${S.hand.length} cards in hand.`;
+        }
+      } else if (s.length) SEL = {from: 'slot', i};
+    } else if (k === 'deck') {
+      if (S.deck.length && S.hand.length < 3) {
+        newCard = S.deck.shift(); S.hand.push(newCard);
+        S.log = `You drew blind… ${an(rank(newCard))}!`;
+      }
+    } else if (k === 'pile' && SEL && SEL.from === 'hand') {
+      const cards = SEL.idx.sort((a, b) => b - a).map(x => S.hand.splice(x, 1)[0]);
+      SEL = null;
+      S.pile.push(...cards);
+      const r = rank(cards[0]), n = cards.length;
+      S.log = n === 1 ? `You played ${an(r)}.` : `You played ${n === 2 ? 'two' : n} ${nm(r)}s.`;
+      if (r === '3') S.log = 'You played a 3: the bomb passes to Bo!';
+      if (r === 'K' && n === 2) { S.kings = 2; S.log = 'You played two Kings: play comes back to you, and the pile is reset.'; }
+      let same = 0;
+      for (let j = S.pile.length - 1; j >= 0 && rank(S.pile[j]) === r; j--) same++;
+      if (same >= 4 || r === '10') {
+        S.burning = true; animating = true;
+        S.log = same >= 4 ? `Four ${nm(r)}s! The pile burns 🔥 and you go again.` : 'A 10! The pile burns 🔥 and you go again.';
+        setTimeout(() => { S.pile = []; S.burning = false; S.burns++; animating = false; check(); }, 950);
+      }
+    }
+  }
+
+  function check() {
+    const step = P.steps[si];
+    if (step.done(S)) {
+      si++;
+      if (si >= P.steps.length) { finished = true; say(step.ok, 'win'); }
+      else say(step.ok + ' ' + P.steps[si].say, 'good');
+    }
+    render();
+  }
+
+  function tap(k) {
+    if (finished || animating) return;
+    const r = P.steps[si].allow(k, S, SEL);
+    if (r !== true) { say('👆 ' + r, 'bad'); return; }
+    apply(k);
+    if (coach.classList.contains('bad')) say(P.steps[si].say);
+    render();
+    if (!animating) check();
+  }
+
+  const wait = ms => new Promise(res => setTimeout(res, ms));
+  async function demo() {
+    load(PUZZLES.indexOf(P));
+    const token = demoToken = Date.now();
+    await wait(600);
+    while (!finished && demoToken === token) {
+      for (const t of P.steps[si].demo) {
+        if (demoToken !== token) return;
+        const k = typeof t === 'function' ? t(S) : t;
+        render(k);
+        await wait(900);
+        if (demoToken !== token) return;
+        tap(k);
+        while (animating) await wait(100);
+        await wait(400);
+      }
+    }
+    if (demoToken === token) demoToken = 0;
+  }
+
+  load(0);
+}
+document.querySelectorAll('.puzzle').forEach(runPuzzles);
 </script>
 </body>
 </html>
