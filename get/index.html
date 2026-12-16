@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Get Poohead</title>
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/png" href="/images/play-icon-512.png?v=2">
+<link rel="stylesheet" href="/pages.css">
+<script src="/stores.js?v=1"></script>
+<script>
+  // One link for everyone: iPhone and iPad go to the App Store, Android to Google Play,
+  // and anything else (or a store that isn't live yet) to the download section of the home page.
+  (function () {
+    var s = window.POOHEAD_STORES || {}, ua = navigator.userAgent, to = '/#download';
+    var ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && 'ontouchend' in document);
+    if (ios && s.apple) to = s.apple;
+    else if (/Android/.test(ua) && s.google) to = s.google;
+    location.replace(to);
+  })();
+</script>
+</head>
+<body>
+<main><div class="wrap">
+  <h1>Getting Poohead…</h1>
+  <p>If nothing happens, <a href="/#download">go to the download page</a>.</p>
+</div></main>
+</body>
+</html>
